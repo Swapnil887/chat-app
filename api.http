@@ -1,0 +1,177 @@
+
+@baseUrl = http://localhost:5000
+
+# Replace these values with IDs returned by the Create User and Create Chat APIs
+@userAId = 008e6963-f0c5-46d7-86d6-111c3be4e1b4
+@userBId = 6e826d8f-3fd5-471d-9ad7-7e1d4a191346
+@chatId = d95e7e50-9ec9-4b75-b740-67b4e9ea9a92
+@messageId = ZAS8D4Ma3ENMl0LsDXOu
+
+
+### ==========================================
+### 0. Check Server
+### ==========================================
+
+GET {{baseUrl}}
+
+
+### ==========================================
+### 1. CREATE USER A
+### ==========================================
+
+POST {{baseUrl}}/user/create
+Content-Type: application/json
+
+{
+  "name": "Swapnil",
+  "email": "swapnil@example.com"
+}
+
+
+### ==========================================
+### 2. CREATE USER B
+### ==========================================
+
+POST {{baseUrl}}/user/create
+Content-Type: application/json
+
+{
+  "name": "Rahul",
+  "email": "rahul@example.com"
+}
+
+
+### ==========================================
+### 3. CREATE OR GET CHAT
+### ==========================================
+
+POST {{baseUrl}}/chat/create
+Content-Type: application/json
+
+{
+  "userAId": "{{userAId}}",
+  "userBId": "{{userBId}}"
+}
+
+
+### ==========================================
+### 4. SEND MESSAGE
+### ==========================================
+
+POST {{baseUrl}}/chat/{{chatId}}/message/send
+Content-Type: application/json
+
+{
+  "senderId": "{{userAId}}",
+  "text": "Hello Rahul! How are you?"
+}
+
+
+### ==========================================
+### 5. GET CHAT MESSAGES
+### ==========================================
+
+GET {{baseUrl}}/chat/{{chatId}}/messages?userId={{userAId}}&limit=50
+
+
+### ==========================================
+### 6. MARK MESSAGE AS READ
+### ==========================================
+
+POST {{baseUrl}}/chat/{{chatId}}/message/{{messageId}}/read
+Content-Type: application/json
+
+{
+  "userId": "{{userBId}}"
+}
+
+
+### ==========================================
+### 7. UPDATE LAST SEEN MESSAGE
+### ==========================================
+
+POST {{baseUrl}}/chat/{{chatId}}/lastseen
+Content-Type: application/json
+
+{
+  "userId": "{{userBId}}",
+  "messageId": "{{messageId}}"
+}
+
+
+### ==========================================
+### 8. GET USER A CHATS
+### ==========================================
+
+GET {{baseUrl}}/user/{{userAId}}/chats
+
+
+### ==========================================
+### 9. GET USER B CHATS
+### ==========================================
+
+GET {{baseUrl}}/user/{{userBId}}/chats
+
+
+
+
+### ==========================================
+### GROUP CHAT APIs
+### ==========================================
+
+### 1. Create Group Chat
+POST {{baseUrl}}/chat/group/create
+Content-Type: application/json
+
+{
+  "name": "Development Team",
+  "createdBy": "{{userAId}}",
+  "memberIds": [
+    "{{userAId}}",
+    "{{userBId}}"
+  ]
+}
+
+### 2. Add Group Members
+POST {{baseUrl}}/chat/group/{{chatId}}/members/add
+Content-Type: application/json
+
+{
+  "requesterId": "{{userAId}}",
+  "memberIds": [
+    "{{userBId}}"
+  ]
+}
+
+### 3. Remove Group Member
+DELETE {{baseUrl}}/chat/group/{{chatId}}/members/{{userBId}}/remove
+Content-Type: application/json
+
+{
+  "requesterId": "{{userAId}}"
+}
+
+### 4. Get Group Members
+GET {{baseUrl}}/chat/group/{{chatId}}/members
+
+
+### ==========================================
+### MESSAGE MANAGEMENT APIs
+### ==========================================
+
+### 1. Edit Message
+PUT {{baseUrl}}/chat/{{chatId}}/message/{{messageId}}/edit
+Content-Type: application/json
+
+{
+  "senderId": "{{userAId}}",
+  "text": "Updated message text"
+}
+
+### 2. Delete Message
+DELETE {{baseUrl}}/chat/{{chatId}}/message/{{messageId}}/delete
+Content-Type: application/json
+
+{
+  "senderId": "{{userAId}}"
+}
