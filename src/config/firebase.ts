@@ -4,11 +4,12 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 const getFirebaseCredentials = () => {
-  // Production: Read credentials from environment variable
-  if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
-    const serviceAccount = JSON.parse(
-      process.env.FIREBASE_SERVICE_ACCOUNT_JSON,
-    );
+  const envCredentials = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+
+  if (envCredentials) {
+    const cleanedCredentials = envCredentials.trim().replace(/^'|'$/g, "");
+
+    const serviceAccount = JSON.parse(cleanedCredentials);
 
     return cert({
       ...serviceAccount,
@@ -16,7 +17,6 @@ const getFirebaseCredentials = () => {
     });
   }
 
-  // Local development: Read credentials from JSON file
   const serviceAccountPath = path.resolve(
     process.cwd(),
     "secrets/firebase-service-account.json",
