@@ -61,7 +61,6 @@ export const getUserChatsController = async (
 ): Promise<void> => {
   try {
     const { userId } = req.params;
-
     if (!userId) {
       res.status(400).json({
         success: false,

@@ -273,7 +273,7 @@ Request:
 #### Get Messages
 
 ```http
-GET /chat/:chatId/messages?userId=USER_UUID&limit=50
+GET /chat/:chatId/messages?limit=50
 ```
 
 #### Mark Message as Read

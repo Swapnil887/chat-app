@@ -36,10 +36,10 @@ export const createUser = async ({ name, email }: CreateUserInput) => {
 
 export const getUserChats = async (userId: string) => {
   // 1. Check whether user exists
+
+  const isEmail = userId.includes("@");
   const user = await prisma.user.findUnique({
-    where: {
-      id: userId,
-    },
+    where: isEmail ? { email: userId } : { id: userId },
     select: {
       id: true,
     },
@@ -48,6 +48,8 @@ export const getUserChats = async (userId: string) => {
   if (!user) {
     throw new Error("USER_NOT_FOUND");
   }
+
+  userId = user?.id;
 
   // 2. Fetch all chats where user is a member
   const chats = await prisma.chat.findMany({

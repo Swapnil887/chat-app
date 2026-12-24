@@ -98,16 +98,17 @@ exports.sendMessageController = sendMessageController;
 const getChatMessagesController = async (req, res) => {
     try {
         const { chatId } = req.params;
-        const { userId } = req.query;
+        // const { userId } = req.query;
         const limit = Math.min(Math.max(Number(req.query.limit) || 50, 1), 100);
-        if (!userId) {
-            res.status(400).json({
-                success: false,
-                message: "userId is required",
-            });
-            return;
-        }
-        const result = await (0, chat_service_1.getChatMessages)(chatId, userId, limit);
+        // if (!userId) {
+        //   res.status(400).json({
+        //     success: false,
+        //     message: "userId is required",
+        //   });
+        //   return;
+        // }
+        // const result = await getChatMessages(chatId, userId, limit);
+        const result = await (0, chat_service_1.getChatMessages)(chatId, limit);
         res.status(200).json({
             success: true,
             message: "Messages fetched successfully",

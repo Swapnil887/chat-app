@@ -11,7 +11,7 @@ export declare const sendMessage: ({ chatId, senderId, text, }: SendMessageInput
     text: string;
     createdAt: string;
 }>;
-export declare const getChatMessages: (chatId: string, userId: string, limit: number) => Promise<{
+export declare const getChatMessages: (chatId: string, limit: number) => Promise<{
     messages: {
         messageId: string;
         senderId: any;

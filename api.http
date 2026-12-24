@@ -2,10 +2,19 @@
 @baseUrl = http://localhost:5000
 
 # Replace these values with IDs returned by the Create User and Create Chat APIs
-@userAId = 008e6963-f0c5-46d7-86d6-111c3be4e1b4
-@userBId = 6e826d8f-3fd5-471d-9ad7-7e1d4a191346
-@chatId = d95e7e50-9ec9-4b75-b740-67b4e9ea9a92
-@messageId = ZAS8D4Ma3ENMl0LsDXOu
+@userAId = 82e9a7c1-8c4f-48a3-89e2-34e04c76f4c7
+@userBId = 0cdef47f-c7bd-47a0-8422-b4867bef07f0
+@userCId = d9c6fbb4-1fff-4e77-b34f-ae06632cc733
+@userDId = 94a85bab-1f82-4c5d-97d9-70c6d890bb48
+@userEId = 47e67583-1442-4c67-abc0-4020710e3bac
+@userFId = 5abe702f-790e-40de-93ea-ce0ccd9fed1f
+@userGId = 9f9eab6e-cb4e-4a93-9571-3416d59c483d
+@userHId = afdd26d3-3172-475b-907d-d307a6f9364d
+@chatId =  6a2268fe-2cf9-4ecf-ae62-f5d385cd8763
+@groupChatId =  212e9b64-ef0d-412a-ae02-2df1a9d8acae
+@messageId = j0cJPtAi2yZPiZHT9yFo
+@groupMessageId = xXxEKiVYBeYYlfl5egpV
+
 
 
 ### ==========================================
@@ -23,8 +32,8 @@ POST {{baseUrl}}/user/create
 Content-Type: application/json
 
 {
-  "name": "Swapnil",
-  "email": "swapnil@example.com"
+  "name": "test1",
+  "email": "test1@example.com"
 }
 
 
@@ -50,7 +59,7 @@ Content-Type: application/json
 
 {
   "userAId": "{{userAId}}",
-  "userBId": "{{userBId}}"
+  "userBId": "{{userDId}}"
 }
 
 
@@ -62,8 +71,8 @@ POST {{baseUrl}}/chat/{{chatId}}/message/send
 Content-Type: application/json
 
 {
-  "senderId": "{{userAId}}",
-  "text": "Hello Rahul! How are you?"
+  "senderId": "{{userDId}}",
+  "text": "Yes"
 }
 
 
@@ -71,7 +80,7 @@ Content-Type: application/json
 ### 5. GET CHAT MESSAGES
 ### ==========================================
 
-GET {{baseUrl}}/chat/{{chatId}}/messages?userId={{userAId}}&limit=50
+GET {{baseUrl}}/chat/{{chatId}}/messages?limit=50
 
 
 ### ==========================================
@@ -82,7 +91,7 @@ POST {{baseUrl}}/chat/{{chatId}}/message/{{messageId}}/read
 Content-Type: application/json
 
 {
-  "userId": "{{userBId}}"
+  "userId": "{{userAId}}"
 }
 
 
@@ -128,12 +137,17 @@ Content-Type: application/json
   "createdBy": "{{userAId}}",
   "memberIds": [
     "{{userAId}}",
-    "{{userBId}}"
+    "{{userBId}}",
+    "{{userCId}}",
+    "{{userDId}}",
+    "{{userEId}}",
+    "{{userFId}}",
+    "{{userGId}}"
   ]
 }
 
 ### 2. Add Group Members
-POST {{baseUrl}}/chat/group/{{chatId}}/members/add
+POST {{baseUrl}}/chat/group/{{groupChatId}}/members/add
 Content-Type: application/json
 
 {
@@ -144,23 +158,37 @@ Content-Type: application/json
 }
 
 ### 3. Remove Group Member
-DELETE {{baseUrl}}/chat/group/{{chatId}}/members/{{userBId}}/remove
+DELETE {{baseUrl}}/chat/group/{{groupChatId}}/members/{{userBId}}/remove
 Content-Type: application/json
 
 {
   "requesterId": "{{userAId}}"
 }
 
+
 ### 4. Get Group Members
-GET {{baseUrl}}/chat/group/{{chatId}}/members
+GET {{baseUrl}}/chat/group/{{groupChatId}}/members
 
 
 ### ==========================================
 ### MESSAGE MANAGEMENT APIs
 ### ==========================================
 
+### ==========================================
+### 4. SEND MESSAGE
+### ==========================================
+
+POST {{baseUrl}}/chat/{{groupChatId}}/message/send
+Content-Type: application/json
+
+{
+  "senderId": "{{userAId}}",
+  "text": "Hello!"
+}
+
+
 ### 1. Edit Message
-PUT {{baseUrl}}/chat/{{chatId}}/message/{{messageId}}/edit
+PUT {{baseUrl}}/chat/{{groupChatId}}/message/{{groupMessageId}}/edit
 Content-Type: application/json
 
 {
@@ -169,7 +197,7 @@ Content-Type: application/json
 }
 
 ### 2. Delete Message
-DELETE {{baseUrl}}/chat/{{chatId}}/message/{{messageId}}/delete
+DELETE {{baseUrl}}/chat/{{groupChatId}}/message/{{messageId}}/delete
 Content-Type: application/json
 
 {

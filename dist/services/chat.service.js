@@ -185,7 +185,9 @@ const sendMessage = async ({ chatId, senderId, text, }) => {
     };
 };
 exports.sendMessage = sendMessage;
-const getChatMessages = async (chatId, userId, limit) => {
+const getChatMessages = async (chatId, 
+// userId: string,
+limit) => {
     // Check whether chat exists
     const chat = await prisma_1.prisma.chat.findUnique({
         where: { id: chatId },
@@ -194,17 +196,17 @@ const getChatMessages = async (chatId, userId, limit) => {
         throw new Error("CHAT_NOT_FOUND");
     }
     // Check whether user belongs to this chat
-    const membership = await prisma_1.prisma.chatMember.findUnique({
-        where: {
-            chatId_userId: {
-                chatId,
-                userId,
-            },
-        },
-    });
-    if (!membership) {
-        throw new Error("USER_NOT_MEMBER");
-    }
+    // const membership = await prisma.chatMember.findUnique({
+    //   where: {
+    //     chatId_userId: {
+    //       chatId,
+    //       userId,
+    //     },
+    //   },
+    // });
+    // if (!membership) {
+    //   throw new Error("USER_NOT_MEMBER");
+    // }
     // Fetch messages from Firestore
     const snapshot = await firebase_1.firestore
         .collection("chats")
